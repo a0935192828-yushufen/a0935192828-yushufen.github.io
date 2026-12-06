@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>摺紙裡的數學世界｜3D 摺紙幾何互動教學總目錄</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232563eb'/%3E%3Cstop offset='100%25' stop-color='%230d9488'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpolygon points='16,5 27,25 5,25' fill='rgba(255,255,255,0.25)' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='18' r='2.5' fill='%23fff'/%3E%3C/svg%3E" />
+  <style>
+    :root[data-theme="light"] {
+      --bg: #f1f5f9;
+      --bg-grad-1: #eff6ff;
+      --bg-grad-2: #f0fdfa;
+      --card: #ffffff;
+      --subtle: #f8fafc;
+      --border: #e2e8f0;
+      --fg: #0f172a;
+      --muted: #475569;
+      --muted-soft: #64748b;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+      --shadow-hover: 0 18px 40px rgba(37, 99, 235, 0.14);
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1120;
+      --bg-grad-1: #0f172a;
+      --bg-grad-2: #0c1f24;
+      --card: #111827;
+      --subtle: #1e293b;
+      --border: #334155;
+      --fg: #f8fafc;
+      --muted: #cbd5e1;
+      --muted-soft: #94a3b8;
+      --primary: #3b82f6;
+      --primary-soft: #172554;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      --shadow-hover: 0 18px 40px rgba(59, 130, 246, 0.22);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", system-ui, -apple-system, sans-serif;
+      background: linear-gradient(145deg, var(--bg-grad-1) 0%, var(--bg) 48%, var(--bg-grad-2) 100%);
+      color: var(--fg);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+    button { font-family: inherit; cursor: pointer; }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      background: color-mix(in srgb, var(--card) 90%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1140px; margin: 0 auto; padding: 10px 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-logo {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, #2563eb, #0d9488);
+      color: #fff; font-weight: 900; font-size: 16px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+      flex-shrink: 0;
+    }
+    .brand-text strong { font-size: 15.5px; font-weight: 800; display: block; line-height: 1.2; }
+    .brand-text span { font-size: 11.5px; color: var(--muted-soft); }
+
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .tbtn {
+      padding: 6px 12px; border-radius: 9px; font-size: 12.5px; font-weight: 700;
+      border: 1px solid var(--border); background: var(--subtle); color: var(--fg);
+      transition: all 0.15s;
+    }
+    .tbtn:hover { border-color: var(--primary); color: var(--primary); }
+    .tbtn.copied { background: #059669; color: #fff; border-color: #059669; }
+
+    /* Main Container */
+    .container { max-width: 1140px; margin: 0 auto; padding: 30px 18px 48px; }
+
+    /* Hero */
+    .hero { text-align: center; margin-bottom: 26px; }
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 14px; border-radius: 999px;
+      background: var(--primary-soft); color: var(--primary);
+      font-size: 12.5px; font-weight: 800; margin-bottom: 12px;
+      border: 1px solid color-mix(in srgb, var(--primary) 22%, transparent);
+    }
+    .hero h1 {
+      font-size: clamp(26px, 4.2vw, 38px);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+    .hero p {
+      font-size: 15px; color: var(--muted);
+      max-width: 680px; margin: 0 auto;
+    }
+
+    /* Filter Pills */
+    .filter-bar {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+      margin: 20px 0 24px;
+    }
+    .filter-btn {
+      padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 700;
+      border: 1px solid var(--border); background: var(--card); color: var(--muted);
+      transition: all 0.15s;
+    }
+    .filter-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .filter-btn.active {
+      background: var(--primary); color: #fff; border-color: var(--primary);
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.25);
+    }
+
+    /* Unit Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 20px;
+    }
+
+    .unit-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .unit-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+      border-color: color-mix(in srgb, var(--primary) 50%, var(--border));
+    }
+    .unit-card.hidden-card { display: none; }
+
+    /* Visual Banner Header */
+    .card-visual {
+      position: relative;
+      height: 152px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 22px;
+      color: #ffffff;
+      overflow: hidden;
+    }
+    .vis-1 { background: linear-gradient(135deg, #d97706 0%, #ea580c 55%, #c2410c 100%); }
+    .vis-2 { background: linear-gradient(135deg, #0d9488 0%, #0284c7 60%, #1d4ed8 100%); }
+    .vis-3 { background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 60%, #6d28d9 100%); }
+    .vis-4 { background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 55%, #059669 100%); }
+
+    .vis-meta { position: relative; z-index: 2; max-width: 62%; }
+    .unit-num {
+      display: inline-block; font-size: 11.5px; font-weight: 800; letter-spacing: 0.06em;
+      padding: 2px 9px; border-radius: 999px; background: rgba(255, 255, 255, 0.22);
+      margin-bottom: 6px;
+    }
+    .vis-meta h2 { font-size: 20px; font-weight: 900; line-height: 1.28; }
+    .vis-sub { font-size: 12px; opacity: 0.92; margin-top: 4px; }
+
+    .vis-svg {
+      width: 112px; height: 112px; flex-shrink: 0;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.18));
+    }
+
+    /* Card Body */
+    .card-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      gap: 14px;
+    }
+    .card-desc { font-size: 13.8px; color: var(--muted); line-height: 1.65; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .tag {
+      font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 7px;
+      background: var(--subtle); color: var(--muted); border: 1px solid var(--border);
+    }
+
+    .card-actions {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      padding-top: 12px; border-top: 1px solid var(--border);
+    }
+    .cta-main {
+      flex: 1; min-width: 150px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 14px; border-radius: 11px; text-decoration: none;
+      font-size: 13.5px; font-weight: 800; color: #fff;
+      transition: opacity 0.15s;
+    }
+    .cta-main:hover { opacity: 0.92; }
+    .cta-1 { background: #d97706; }
+    .cta-2 { background: #0284c7; }
+    .cta-3 { background: #6d28d9; }
+    .cta-4 { background: #2563eb; }
+
+    .cta-sub {
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      padding: 9px 11px; border-radius: 11px; text-decoration: none;
+      font-size: 12.5px; font-weight: 700;
+      background: var(--subtle); color: var(--fg); border: 1px solid var(--border);
+      transition: all 0.15s;
+    }
+    .cta-sub:hover { border-color: var(--primary); color: var(--primary); }
+
+    /* Teaching Features Strip */
+    .features-strip {
+      margin-top: 28px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 22px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      box-shadow: var(--shadow);
+    }
+    .feat-item { display: flex; align-items: flex-start; gap: 11px; }
+    .feat-ico {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: var(--primary-soft); color: var(--primary);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; flex-shrink: 0;
+    }
+    .feat-item strong { font-size: 13.5px; display: block; margin-bottom: 2px; }
+    .feat-item span { font-size: 12px; color: var(--muted-soft); line-height: 1.5; }
+
+    footer {
+      text-align: center; margin-top: 28px;
+      font-size: 12.5px; color: var(--muted-soft);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">摺</div>
+        <div class="brand-text">
+          <strong>摺紙裡的數學世界</strong>
+          <span>3D 摺紙幾何互動教學總目錄</span>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button id="btnCopyUrl" class="tbtn" title="複製總目錄網址分享給學生">📋 複製總目錄網址</button>
+        <button id="btnTheme" class="tbtn" title="切換亮色白板或暗色投影">🌙 暗色投影</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-pill">✦ 數學探究與實作・課堂投影 × 互動模擬 × A4 學習單</div>
+      <h1>摺紙裡的數學世界</h1>
+      <p>
+        只靠一張色紙與雙手翻摺，從歐氏幾何、三角函數極值、芳賀定理、古希臘三等分角難題，一路探索到拋物線、橢圓與雙曲線！每個單元皆支援 <strong>3D 實體摺紙動畫</strong> 與 <strong>課堂探究學習單</strong>。
+      </p>
+
+      <div class="filter-bar" role="tablist" aria-label="數學主題篩選">
+        <button data-filter="all" class="filter-btn active">全部單元（4）</button>
+        <button data-filter="euclid" class="filter-btn">歐氏幾何・全等相似</button>
+        <button data-filter="trig" class="filter-btn">三角函數・幾何極值</button>
+        <button data-filter="curves" class="filter-btn">高次方程・圓錐曲線</button>
+      </div>
+    </section>
+
+    <section class="cards-grid">
+      <!-- UNIT 1: Equilateral Triangle Origami -->
+      <article class="unit-card" data-cats="euclid trig">
+        <div class="card-visual vis-1">
+          <div class="vis-meta">
+            <span class="unit-num">UNIT 01</span>
+            <h2>正方形中摺正△<br/>與最大正△</h2>
+            <div class="vis-sub">含最大正六邊形延伸</div>
+          </div>
+          <svg class="vis-svg" viewBox="0 0 110 110" aria-hidden="true">
+            <rect x="12" y="12" width="86" height="86" rx="5" fill="rgba(255,255,255,0.16)" stroke="#fff" stroke-width="2.2" />
+            <line x1="55" y1="12" x2="55" y2="98" stroke="rgba(255,255,255,0.5)" stroke-width="1.4" stroke-dasharray="4,3" />
+            <!-- 15 deg max equilateral triangle -->
+            <polygon points="12,98 98,75 35,12" fill="rgba(255,255,255,0.28)" stroke="#fff" stroke-width="2.4" stroke-linejoin="round" />
+            <text x="48" y="68" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">15° 最大△</text>
+          </svg>
+        </div>
+        <div class="card-body">
+          <div>
+            <p class="card-desc">
+              比較「底邊正△」與「斜擺 15° 最大正△」的面積極值，延伸摺出正方形內接最大正六邊形！提供 <strong>5 款護眼和紙色</strong>、<strong>純摺法／完整原理切換</strong>與<strong>線上自動批改學習單</strong>。
+            </p>
+            <div class="tags">
+              <span class="tag">歐氏幾何</span>
+              <span class="tag">三角函數</span>
+              <span class="tag">面積極值</span>
+              <span class="tag">純摺法／原理切換</span>
+              <span class="tag">線上批改學習單</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a class="cta-main cta-1" href="https://a0935192828-yushufen.github.io/equilateral-triangle-origami/">進入單元 01 互動網 ➜</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- UNIT 2: Square Trisection / Haga Theorem -->
+      <article class="unit-card" data-cats="euclid">
+        <div class="card-visual vis-2">
+          <div class="vis-meta">
+            <span class="unit-num">UNIT 02</span>
+            <h2>正方形三、五、七等分<br/>與芳賀定理</h2>
+            <div class="vis-sub">不用尺規摺出精準分數</div>
+          </div>
+          <svg class="vis-svg" viewBox="0 0 110 110" aria-hidden="true">
+            <rect x="12" y="12" width="86" height="86" rx="5" fill="rgba(255,255,255,0.16)" stroke="#fff" stroke-width="2.2" />
+            <line x1="12" y1="98" x2="98" y2="12" stroke="rgba(255,255,255,0.55)" stroke-width="1.5" stroke-dasharray="4,3" />
+            <line x1="55" y1="12" x2="98" y2="98" stroke="rgba(255,255,255,0.75)" stroke-width="1.7" />
+            <line x1="40.7" y1="12" x2="40.7" y2="98" stroke="#fde047" stroke-width="2.2" />
+            <line x1="69.3" y1="12" x2="69.3" y2="98" stroke="#fde047" stroke-width="2.2" />
+            <circle cx="69.3" cy="40.7" r="3.5" fill="#fde047" />
+            <text x="55" y="91" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">1/3 · 1/5 · 1/7</text>
+          </svg>
+        </div>
+        <div class="card-body">
+          <div>
+            <p class="card-desc">
+              不靠直尺刻度，只用正方形對摺就能精準摺出三等分、五等分與七等分！深入體驗日本數學家<strong>芳賀第一定理</strong>，結合相似三角形、座標幾何與代數數論規律探索。
+            </p>
+            <div class="tags">
+              <span class="tag">芳賀定理</span>
+              <span class="tag">相似三角形</span>
+              <span class="tag">代數數論</span>
+              <span class="tag">座標幾何</span>
+              <span class="tag">3D 互動模擬</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a class="cta-main cta-2" href="https://a0935192828-yushufen.github.io/square-trisection-origami/">進入單元 02 互動網 ➜</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- UNIT 3: Acute Angle Trisection (Abe's Method) -->
+      <article class="unit-card" data-cats="euclid trig curves">
+        <div class="card-visual vis-3">
+          <div class="vis-meta">
+            <span class="unit-num">UNIT 03</span>
+            <h2>銳角三等分摺紙<br/>（阿部恒法）</h2>
+            <div class="vis-sub">突破古希臘尺規難題</div>
+          </div>
+          <svg class="vis-svg" viewBox="0 0 110 110" aria-hidden="true">
+            <rect x="12" y="12" width="86" height="86" rx="5" fill="rgba(255,255,255,0.16)" stroke="#fff" stroke-width="2.2" />
+            <!-- Rays from bottom-left O(12,98) at 20, 40, 60 deg -->
+            <line x1="12" y1="98" x2="62" y2="12" stroke="#fca5a5" stroke-width="2.3" />
+            <line x1="12" y1="98" x2="98" y2="26" stroke="#fde047" stroke-width="2.1" />
+            <line x1="12" y1="98" x2="98" y2="67" stroke="#6ee7b7" stroke-width="2.1" />
+            <path d="M 40 98 A 28 28 0 0 0 26 74" fill="none" stroke="#fff" stroke-width="1.6" />
+            <text x="58" y="88" font-size="11" font-weight="bold" fill="#fff">θ/3</text>
+          </svg>
+        </div>
+        <div class="card-body">
+          <div>
+            <p class="card-desc">
+              破解尺規作圖三大難題！第一篇以 <strong>6 步 3D 實體摺紙動畫、一鏡到底與離線摺紙音效</strong>先學會怎麼摺；第二篇附公理六互動挑戰、五步全等證明與雙拋物線三次方程解析。
+            </p>
+            <div class="tags">
+              <span class="tag">摺紙公理六</span>
+              <span class="tag">RHS / SAS 全等</span>
+              <span class="tag">三次方程</span>
+              <span class="tag">一鏡到底動畫</span>
+              <span class="tag">A4 底圖學習單</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a class="cta-main cta-3" href="https://a0935192828-yushufen.github.io/angle-trisection-origami/">進入單元 03 ➜</a>
+            <a class="cta-sub" href="https://a0935192828-yushufen.github.io/angle-trisection-origami/simulator.html">🧊 模擬器</a>
+            <a class="cta-sub" href="https://a0935192828-yushufen.github.io/angle-trisection-origami/worksheet.html">🖨️ 學習單</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- UNIT 4: Conic Sections Origami -->
+      <article class="unit-card" data-cats="euclid curves">
+        <div class="card-visual vis-4">
+          <div class="vis-meta">
+            <span class="unit-num">UNIT 04</span>
+            <h2>圓錐曲線摺紙<br/>拋物線・橢圓・雙曲線</h2>
+            <div class="vis-sub">中垂線包絡 × 光學反射</div>
+          </div>
+          <svg class="vis-svg" viewBox="0 0 110 110" aria-hidden="true">
+            <circle cx="55" cy="55" r="42" fill="rgba(255,255,255,0.14)" stroke="#fff" stroke-width="2" />
+            <g stroke="rgba(255,255,255,0.45)" stroke-width="1.1">
+              <line x1="22" y1="30" x2="94" y2="42" />
+              <line x1="18" y1="74" x2="94" y2="68" />
+              <line x1="30" y1="18" x2="88" y2="85" />
+              <line x1="80" y1="20" x2="82" y2="90" />
+            </g>
+            <ellipse cx="64" cy="55" rx="21" ry="15" fill="rgba(255,255,255,0.22)" stroke="#fde047" stroke-width="2.2" />
+            <circle cx="55" cy="55" r="2.8" fill="#fff" />
+            <circle cx="73" cy="55" r="3.2" fill="#fca5a5" />
+          </svg>
+        </div>
+        <div class="card-body">
+          <div>
+            <p class="card-desc">
+              同一招「點 P 對摺重合於焦點 F」變出三大圓錐曲線！第一篇六步純操作 3D 曲面摺紙與音效；第二篇四步中垂線證明、動態光學反射光束與 5 頁 A4 三合一實體比例底圖。
+            </p>
+            <div class="tags">
+              <span class="tag">拋物線・橢圓・雙曲線</span>
+              <span class="tag">中垂線包絡</span>
+              <span class="tag">光學反射光束</span>
+              <span class="tag">先摺再證明</span>
+              <span class="tag">5 頁 A4 底圖</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a class="cta-main cta-4" href="https://a0935192828-yushufen.github.io/conic-origami/">進入單元 04 ➜</a>
+            <a class="cta-sub" href="https://a0935192828-yushufen.github.io/conic-origami/simulator.html">🧊 模擬器</a>
+            <a class="cta-sub" href="https://a0935192828-yushufen.github.io/conic-origami/worksheet.html">🖨️ 學習單</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Classroom Usage Highlights -->
+    <section class="features-strip" aria-label="教學特色">
+      <div class="feat-item">
+        <div class="feat-ico">✋</div>
+        <div>
+          <strong>先學會摺紙・再揭曉證明</strong>
+          <span>所有單元皆重視動手實作，先讓學生純操作摺出幾何圖形產生好奇，再引導推導數學原理。</span>
+        </div>
+      </div>
+      <div class="feat-item">
+        <div class="feat-ico">🧊</div>
+        <div>
+          <strong>3D 互動投影與觸控支援</strong>
+          <span>支援課堂大屏、平板與滑鼠拖曳旋轉 3D 紙面、慢動作滑桿翻摺與離線擬真摺紙音效。</span>
+        </div>
+      </div>
+      <div class="feat-item">
+        <div class="feat-ico">🖨️</div>
+        <div>
+          <strong>完整學習單與實體底圖</strong>
+          <span>內建一鍵 A4 列印版學習單、紅字教師解答版及 100% 實體比例描圖紙底圖。</span>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      摺紙裡的數學世界｜https://a0935192828-yushufen.github.io/｜適用高中／國中數學探究與實作課程
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const btnTheme = document.getElementById('btnTheme');
+      const btnCopyUrl = document.getElementById('btnCopyUrl');
+      const filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
+      const cards = Array.from(document.querySelectorAll('.unit-card'));
+
+      btnTheme.addEventListener('click', () => {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        const next = isDark ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        btnTheme.textContent = next === 'dark' ? '☀ 亮色白板' : '🌙 暗色投影';
+      });
+
+      btnCopyUrl.addEventListener('click', () => {
+        const url = 'https://a0935192828-yushufen.github.io/';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(() => {
+            btnCopyUrl.textContent = '✓ 已複製總目錄網址！';
+            btnCopyUrl.classList.add('copied');
+            setTimeout(() => {
+              btnCopyUrl.textContent = '📋 複製總目錄網址';
+              btnCopyUrl.classList.remove('copied');
+            }, 2000);
+          }).catch(() => {});
+        }
+      });
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const f = btn.dataset.filter;
+          cards.forEach((c) => {
+            if (f === 'all') c.classList.remove('hidden-card');
+            else {
+              const cats = (c.dataset.cats || '').split(' ');
+              c.classList.toggle('hidden-card', !cats.includes(f));
+            }
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
