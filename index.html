@@ -78,6 +78,11 @@
     }
     .tbtn:hover { border-color: var(--primary); color: var(--primary); }
     .tbtn.copied { background: #059669; color: #fff; border-color: #059669; }
+    .tbtn-qr {
+      background: var(--primary); color: #fff; border-color: var(--primary);
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.22);
+    }
+    .tbtn-qr:hover { opacity: 0.92; color: #fff; border-color: var(--primary); }
 
     /* Main Container */
     .container { max-width: 1140px; margin: 0 auto; padding: 30px 18px 48px; }
@@ -241,6 +246,100 @@
       text-align: center; margin-top: 28px;
       font-size: 12.5px; color: var(--muted-soft);
     }
+
+    /* QR Code Projection Modal */
+    .qr-overlay {
+      position: fixed; inset: 0; z-index: 100;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center;
+      padding: 16px;
+    }
+    .qr-overlay.open { display: flex; }
+    .qr-dialog {
+      width: 100%; max-width: 480px;
+      background: var(--card); color: var(--fg);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      padding: 20px 22px 22px;
+      display: flex; flex-direction: column; gap: 14px;
+      transition: max-width 0.2s ease;
+    }
+    .qr-dialog.qr-large { max-width: 580px; }
+    .qr-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .qr-head h2 { font-size: 17px; font-weight: 900; display: flex; align-items: center; gap: 7px; }
+    .qr-close {
+      width: 32px; height: 32px; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--subtle); color: var(--muted);
+      font-size: 15px; font-weight: 800; display: flex; align-items: center; justify-content: center;
+    }
+    .qr-close:hover { border-color: var(--primary); color: var(--primary); }
+
+    .qr-tabs {
+      display: flex; flex-wrap: wrap; gap: 6px;
+    }
+    .qr-tab {
+      padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      border: 1px solid var(--border); background: var(--subtle); color: var(--muted);
+      transition: all 0.15s;
+    }
+    .qr-tab:hover { border-color: var(--primary); color: var(--primary); }
+    .qr-tab.active {
+      background: var(--primary); color: #fff; border-color: var(--primary);
+    }
+
+    .qr-stage {
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 16px;
+      padding: 18px 16px 14px;
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+      border: 1px solid #e2e8f0;
+      box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.03);
+    }
+    .qr-canvas {
+      display: block;
+      width: 248px; height: 248px;
+      max-width: 100%; aspect-ratio: 1 / 1;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      transition: width 0.2s ease, height 0.2s ease;
+    }
+    .qr-dialog.qr-large .qr-canvas {
+      width: min(72vw, 390px); height: min(72vw, 390px);
+    }
+    .qr-caption { text-align: center; }
+    .qr-caption strong { display: block; font-size: 15px; font-weight: 900; color: #0f172a; }
+    .qr-caption span { display: block; font-size: 12px; color: #475569; margin-top: 2px; }
+
+    .qr-url-box {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px; color: var(--muted);
+      word-break: break-all; text-align: center;
+      user-select: all;
+    }
+    .qr-actions {
+      display: flex; flex-wrap: wrap; gap: 8px;
+    }
+    .qr-act-btn {
+      flex: 1; min-width: 110px;
+      padding: 9px 12px; border-radius: 10px;
+      font-size: 12.5px; font-weight: 800;
+      border: 1px solid var(--border); background: var(--subtle); color: var(--fg);
+      transition: all 0.15s;
+    }
+    .qr-act-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .qr-act-btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .qr-act-btn.primary:hover { opacity: 0.92; color: #fff; }
+    .qr-act-btn.copied { background: #059669; color: #fff; border-color: #059669; }
+    .cta-qr { white-space: nowrap; }
   </style>
 </head>
 <body>
@@ -255,6 +354,7 @@
       </div>
 
       <div class="top-actions">
+        <button id="btnShowQr" class="tbtn tbtn-qr" title="顯示大字版 QR Code 供課堂投影掃描">📱 掃描 QR Code</button>
         <button id="btnCopyUrl" class="tbtn" title="複製總目錄網址分享給學生">📋 複製總目錄網址</button>
         <button id="btnTheme" class="tbtn" title="切換亮色白板或暗色投影">🌙 暗色投影</button>
       </div>
@@ -309,6 +409,7 @@
           </div>
           <div class="card-actions">
             <a class="cta-main cta-1" href="https://a0935192828-yushufen.github.io/equilateral-triangle-origami/">進入單元 01 互動網 ➜</a>
+            <button type="button" class="cta-sub cta-qr" data-qr-id="unit1" title="顯示單元 01 QR Code">📱 QR</button>
           </div>
         </div>
       </article>
@@ -346,6 +447,7 @@
           </div>
           <div class="card-actions">
             <a class="cta-main cta-2" href="https://a0935192828-yushufen.github.io/square-trisection-origami/">進入單元 02 互動網 ➜</a>
+            <button type="button" class="cta-sub cta-qr" data-qr-id="unit2" title="顯示單元 02 QR Code">📱 QR</button>
           </div>
         </div>
       </article>
@@ -385,6 +487,7 @@
             <a class="cta-main cta-3" href="https://a0935192828-yushufen.github.io/angle-trisection-origami/">進入單元 03 ➜</a>
             <a class="cta-sub" href="https://a0935192828-yushufen.github.io/angle-trisection-origami/simulator.html">🧊 模擬器</a>
             <a class="cta-sub" href="https://a0935192828-yushufen.github.io/angle-trisection-origami/worksheet.html">🖨️ 學習單</a>
+            <button type="button" class="cta-sub cta-qr" data-qr-id="unit3" title="顯示單元 03 QR Code">📱 QR</button>
           </div>
         </div>
       </article>
@@ -427,6 +530,7 @@
             <a class="cta-main cta-4" href="https://a0935192828-yushufen.github.io/conic-origami/">進入單元 04 ➜</a>
             <a class="cta-sub" href="https://a0935192828-yushufen.github.io/conic-origami/simulator.html">🧊 模擬器</a>
             <a class="cta-sub" href="https://a0935192828-yushufen.github.io/conic-origami/worksheet.html">🖨️ 學習單</a>
+            <button type="button" class="cta-sub cta-qr" data-qr-id="unit4" title="顯示單元 04 QR Code">📱 QR</button>
           </div>
         </div>
       </article>
@@ -462,12 +566,489 @@
     </footer>
   </main>
 
+  <!-- QR Code Classroom Projection Modal -->
+  <div id="qrModal" class="qr-overlay" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+    <div id="qrDialog" class="qr-dialog">
+      <div class="qr-head">
+        <h2 id="qrModalTitle">📱 課堂掃描 QR Code</h2>
+        <button type="button" id="btnQrClose" class="qr-close" aria-label="關閉 QR Code 視窗">✕</button>
+      </div>
+
+      <div class="qr-tabs" role="tablist" aria-label="選擇 QR Code 目標頁面">
+        <button type="button" class="qr-tab active" data-qr-tab="home">🏠 總目錄首頁</button>
+        <button type="button" class="qr-tab" data-qr-tab="unit1">01 正△</button>
+        <button type="button" class="qr-tab" data-qr-tab="unit2">02 等分</button>
+        <button type="button" class="qr-tab" data-qr-tab="unit3">03 銳角三等分</button>
+        <button type="button" class="qr-tab" data-qr-tab="unit4">04 圓錐曲線</button>
+      </div>
+
+      <div class="qr-stage">
+        <canvas id="qrCanvas" class="qr-canvas" width="360" height="360" aria-label="可掃描的 QR Code"></canvas>
+        <div class="qr-caption">
+          <strong id="qrTitle">摺紙裡的數學世界｜總目錄</strong>
+          <span id="qrSub">開啟手機相機即可直接掃描進入</span>
+        </div>
+      </div>
+
+      <div id="qrUrlText" class="qr-url-box">https://a0935192828-yushufen.github.io/</div>
+
+      <div class="qr-actions">
+        <button type="button" id="btnQrZoom" class="qr-act-btn">🔍 放大投影</button>
+        <button type="button" id="btnQrCopy" class="qr-act-btn">📋 複製網址</button>
+        <button type="button" id="btnQrDownload" class="qr-act-btn primary">⬇ 下載 PNG</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     (function () {
+      /* =====================================================================
+         Pure-JS ISO/IEC 18004 QR Code Generator (Model 2, Byte Mode, ECC-M)
+         Supports Versions 1–6 (up to 106 UTF-8 bytes), 100% offline.
+      ===================================================================== */
+      const QR_VERSIONS_M = [
+        { ver: 1, size: 21, blocks: 1, dataPerBlock: 16, ecPerBlock: 10, remBits: 0 },
+        { ver: 2, size: 25, blocks: 1, dataPerBlock: 28, ecPerBlock: 16, remBits: 7 },
+        { ver: 3, size: 29, blocks: 1, dataPerBlock: 44, ecPerBlock: 26, remBits: 7 },
+        { ver: 4, size: 33, blocks: 2, dataPerBlock: 32, ecPerBlock: 18, remBits: 7 },
+        { ver: 5, size: 37, blocks: 2, dataPerBlock: 43, ecPerBlock: 24, remBits: 7 },
+        { ver: 6, size: 41, blocks: 4, dataPerBlock: 27, ecPerBlock: 16, remBits: 7 }
+      ];
+
+      // GF(256) lookup tables with primitive polynomial x^8 + x^4 + x^3 + x^2 + 1 (0x11d)
+      const GF_EXP = new Uint8Array(512);
+      const GF_LOG = new Uint8Array(256);
+      (function initGF() {
+        let x = 1;
+        for (let i = 0; i < 255; i++) {
+          GF_EXP[i] = x;
+          GF_LOG[x] = i;
+          x <<= 1;
+          if (x & 0x100) x ^= 0x11d;
+        }
+        for (let i = 255; i < 512; i++) GF_EXP[i] = GF_EXP[i - 255];
+      })();
+
+      function gfMul(a, b) {
+        return (a === 0 || b === 0) ? 0 : GF_EXP[GF_LOG[a] + GF_LOG[b]];
+      }
+
+      function rsGenerator(ecCount) {
+        let poly = [1];
+        for (let i = 0; i < ecCount; i++) {
+          const next = new Array(poly.length + 1).fill(0);
+          const factor = GF_EXP[i];
+          for (let j = 0; j < poly.length; j++) {
+            next[j] ^= poly[j];
+            next[j + 1] ^= gfMul(poly[j], factor);
+          }
+          poly = next;
+        }
+        return poly;
+      }
+
+      function rsEncode(data, ecCount) {
+        const gen = rsGenerator(ecCount);
+        const rem = new Uint8Array(ecCount);
+        for (let i = 0; i < data.length; i++) {
+          const factor = data[i] ^ rem[0];
+          for (let j = 0; j < ecCount - 1; j++) rem[j] = rem[j + 1];
+          rem[ecCount - 1] = 0;
+          if (factor !== 0) {
+            for (let j = 0; j < ecCount; j++) {
+              rem[j] ^= gfMul(gen[j + 1], factor);
+            }
+          }
+        }
+        return rem;
+      }
+
+      function formatBitsM(mask) {
+        // ECC Level M = 0b00, 3-bit mask = 0..7
+        const data5 = mask & 7;
+        let rem = data5 << 10;
+        for (let i = 4; i >= 0; i--) {
+          if ((rem >> (i + 10)) & 1) rem ^= (0x537 << i);
+        }
+        return ((data5 << 10) | rem) ^ 0x5412;
+      }
+
+      function maskCond(mask, r, c) {
+        switch (mask) {
+          case 0: return (r + c) % 2 === 0;
+          case 1: return r % 2 === 0;
+          case 2: return c % 3 === 0;
+          case 3: return (r + c) % 3 === 0;
+          case 4: return (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0;
+          case 5: return ((r * c) % 2) + ((r * c) % 3) === 0;
+          case 6: return (((r * c) % 2) + ((r * c) % 3)) % 2 === 0;
+          case 7: return (((r + c) % 2) + ((r * c) % 3)) % 2 === 0;
+          default: return false;
+        }
+      }
+
+      function writeFormatBits(grid, size, mask) {
+        const fmt = formatBitsM(mask);
+        const bit = (k) => ((fmt >> k) & 1) === 1;
+
+        // Copy 1 (around top-left finder)
+        for (let i = 0; i <= 5; i++) grid[i][8] = bit(i);
+        grid[7][8] = bit(6);
+        grid[8][8] = bit(7);
+        grid[8][7] = bit(8);
+        for (let i = 9; i <= 14; i++) grid[8][14 - i] = bit(i);
+
+        // Copy 2 (top-right horizontal & bottom-left vertical)
+        for (let i = 0; i <= 7; i++) grid[8][size - 1 - i] = bit(i);
+        for (let i = 8; i <= 14; i++) grid[size - 15 + i][8] = bit(i);
+
+        // Always-dark module
+        grid[size - 8][8] = true;
+      }
+
+      function computePenalty(grid, size) {
+        let penalty = 0;
+        // Rule 1: adjacent runs >= 5
+        for (let r = 0; r < size; r++) {
+          let runColor = grid[r][0], runLen = 1;
+          for (let c = 1; c < size; c++) {
+            if (grid[r][c] === runColor) {
+              runLen++;
+              if (runLen === 5) penalty += 3;
+              else if (runLen > 5) penalty += 1;
+            } else {
+              runColor = grid[r][c];
+              runLen = 1;
+            }
+          }
+        }
+        for (let c = 0; c < size; c++) {
+          let runColor = grid[0][c], runLen = 1;
+          for (let r = 1; r < size; r++) {
+            if (grid[r][c] === runColor) {
+              runLen++;
+              if (runLen === 5) penalty += 3;
+              else if (runLen > 5) penalty += 1;
+            } else {
+              runColor = grid[r][c];
+              runLen = 1;
+            }
+          }
+        }
+        // Rule 2: 2x2 same-color blocks
+        for (let r = 0; r < size - 1; r++) {
+          for (let c = 0; c < size - 1; c++) {
+            const v = grid[r][c];
+            if (v === grid[r][c + 1] && v === grid[r + 1][c] && v === grid[r + 1][c + 1]) {
+              penalty += 3;
+            }
+          }
+        }
+        // Rule 3: finder-like 1:1:3:1:1 patterns with 4 light modules on either side
+        const patA = [1, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0];
+        const patB = [0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 1];
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c <= size - 11; c++) {
+            let matchA = true, matchB = true;
+            for (let k = 0; k < 11; k++) {
+              const v = grid[r][c + k] ? 1 : 0;
+              if (v !== patA[k]) matchA = false;
+              if (v !== patB[k]) matchB = false;
+            }
+            if (matchA || matchB) penalty += 40;
+          }
+        }
+        for (let c = 0; c < size; c++) {
+          for (let r = 0; r <= size - 11; r++) {
+            let matchA = true, matchB = true;
+            for (let k = 0; k < 11; k++) {
+              const v = grid[r + k][c] ? 1 : 0;
+              if (v !== patA[k]) matchA = false;
+              if (v !== patB[k]) matchB = false;
+            }
+            if (matchA || matchB) penalty += 40;
+          }
+        }
+        // Rule 4: dark module balance
+        let darkCount = 0;
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size; c++) if (grid[r][c]) darkCount++;
+        }
+        const total = size * size;
+        const k = Math.floor(Math.abs(darkCount * 20 - total * 10) / total);
+        penalty += k * 10;
+        return penalty;
+      }
+
+      function generateQRMatrix(text) {
+        const bytes = new TextEncoder().encode(text);
+        const spec = QR_VERSIONS_M.find((v) => bytes.length <= v.blocks * v.dataPerBlock - 2);
+        if (!spec) throw new Error('URL too long for QR V1-6 ECC-M');
+
+        const totalData = spec.blocks * spec.dataPerBlock;
+        const bits = [];
+        const pushBits = (val, len) => {
+          for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
+        };
+
+        // Byte mode (0100) + 8-bit length + payload bytes
+        pushBits(0b0100, 4);
+        pushBits(bytes.length, 8);
+        for (let i = 0; i < bytes.length; i++) pushBits(bytes[i], 8);
+
+        // Terminator & bit padding
+        const totalDataBits = totalData * 8;
+        const termLen = Math.min(4, totalDataBits - bits.length);
+        for (let i = 0; i < termLen; i++) bits.push(0);
+        while (bits.length % 8 !== 0) bits.push(0);
+
+        const dataCodewords = new Uint8Array(totalData);
+        let cwIdx = 0;
+        for (let i = 0; i < bits.length; i += 8) {
+          let b = 0;
+          for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+          dataCodewords[cwIdx++] = b;
+        }
+        const padBytes = [0xec, 0x11];
+        let pIdx = 0;
+        while (cwIdx < totalData) {
+          dataCodewords[cwIdx++] = padBytes[pIdx];
+          pIdx ^= 1;
+        }
+
+        // Reed-Solomon per block + interleaving
+        const dataBlocks = [];
+        const ecBlocks = [];
+        for (let b = 0; b < spec.blocks; b++) {
+          const slice = dataCodewords.subarray(b * spec.dataPerBlock, (b + 1) * spec.dataPerBlock);
+          dataBlocks.push(slice);
+          ecBlocks.push(rsEncode(slice, spec.ecPerBlock));
+        }
+        const streamBits = [];
+        for (let i = 0; i < spec.dataPerBlock; i++) {
+          for (let b = 0; b < spec.blocks; b++) {
+            const val = dataBlocks[b][i];
+            for (let k = 7; k >= 0; k--) streamBits.push((val >> k) & 1);
+          }
+        }
+        for (let i = 0; i < spec.ecPerBlock; i++) {
+          for (let b = 0; b < spec.blocks; b++) {
+            const val = ecBlocks[b][i];
+            for (let k = 7; k >= 0; k--) streamBits.push((val >> k) & 1);
+          }
+        }
+        for (let i = 0; i < spec.remBits; i++) streamBits.push(0);
+
+        // Initialize matrix & function mask
+        const size = spec.size;
+        const base = Array.from({ length: size }, () => new Array(size).fill(false));
+        const isFunc = Array.from({ length: size }, () => new Array(size).fill(false));
+
+        // 3 Finder patterns + separators
+        const finders = [[0, 0], [0, size - 7], [size - 7, 0]];
+        for (const [r0, c0] of finders) {
+          for (let dr = -1; dr <= 7; dr++) {
+            for (let dc = -1; dc <= 7; dc++) {
+              const r = r0 + dr, c = c0 + dc;
+              if (r < 0 || r >= size || c < 0 || c >= size) continue;
+              isFunc[r][c] = true;
+              const inBox = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+              base[r][c] = inBox && (
+                dr === 0 || dr === 6 || dc === 0 || dc === 6 ||
+                (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4)
+              );
+            }
+          }
+        }
+
+        // Single alignment pattern for Versions 2–6 at (size-7, size-7)
+        if (spec.ver >= 2) {
+          const ac = size - 7;
+          for (let dr = -2; dr <= 2; dr++) {
+            for (let dc = -2; dc <= 2; dc++) {
+              isFunc[ac + dr][ac + dc] = true;
+              base[ac + dr][ac + dc] = Math.max(Math.abs(dr), Math.abs(dc)) !== 1;
+            }
+          }
+        }
+
+        // Timing patterns
+        for (let i = 8; i <= size - 9; i++) {
+          isFunc[6][i] = true;
+          base[6][i] = (i % 2 === 0);
+          isFunc[i][6] = true;
+          base[i][6] = (i % 2 === 0);
+        }
+
+        // Dark module & reserve format info cells
+        isFunc[size - 8][8] = true;
+        base[size - 8][8] = true;
+        for (let i = 0; i <= 8; i++) {
+          isFunc[8][i] = true;
+          isFunc[i][8] = true;
+        }
+        for (let i = size - 8; i < size; i++) isFunc[8][i] = true;
+        for (let i = size - 7; i < size; i++) isFunc[i][8] = true;
+
+        // Place data bits in zigzag
+        let bitIdx = 0;
+        let upward = true;
+        for (let col = size - 1; col >= 1; col -= 2) {
+          if (col === 6) col--;
+          for (let step = 0; step < size; step++) {
+            const r = upward ? (size - 1 - step) : step;
+            for (let dx = 0; dx < 2; dx++) {
+              const c = col - dx;
+              if (!isFunc[r][c]) {
+                base[r][c] = bitIdx < streamBits.length ? streamBits[bitIdx++] === 1 : false;
+              }
+            }
+          }
+          upward = !upward;
+        }
+
+        // Pick best mask (0..7) by penalty score
+        let bestGrid = null;
+        let bestPenalty = Infinity;
+        for (let mask = 0; mask < 8; mask++) {
+          const candidate = base.map((row, r) =>
+            row.map((val, c) => (!isFunc[r][c] && maskCond(mask, r, c)) ? !val : val)
+          );
+          writeFormatBits(candidate, size, mask);
+          const score = computePenalty(candidate, size);
+          if (score < bestPenalty) {
+            bestPenalty = score;
+            bestGrid = candidate;
+          }
+        }
+        return bestGrid;
+      }
+
+      function renderQRToCanvas(canvas, matrix, modulePx, quietModules) {
+        const size = matrix.length;
+        const total = (size + quietModules * 2) * modulePx;
+        canvas.width = total;
+        canvas.height = total;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, total, total);
+        ctx.fillStyle = '#000000';
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size; c++) {
+            if (matrix[r][c]) {
+              ctx.fillRect((c + quietModules) * modulePx, (r + quietModules) * modulePx, modulePx, modulePx);
+            }
+          }
+        }
+      }
+
+      /* =====================================================================
+         Directory Controls & QR Modal Logic
+      ===================================================================== */
+      const QR_TARGETS = {
+        home: {
+          title: '摺紙裡的數學世界｜教學總目錄',
+          sub: '掃描後即可一次瀏覽全部 4 個摺紙數學單元',
+          url: 'https://a0935192828-yushufen.github.io/',
+          file: 'origami-math-home-qr.png'
+        },
+        unit1: {
+          title: '單元 01｜正方形中摺正△與最大正△',
+          sub: '5 款和紙色・純摺法／原理切換・線上批改學習單',
+          url: 'https://a0935192828-yushufen.github.io/equilateral-triangle-origami/',
+          file: 'unit01-equilateral-triangle-qr.png'
+        },
+        unit2: {
+          title: '單元 02｜正方形三、五、七等分與芳賀定理',
+          sub: '芳賀第一定理・相似三角形・3D 互動模擬',
+          url: 'https://a0935192828-yushufen.github.io/square-trisection-origami/',
+          file: 'unit02-square-trisection-qr.png'
+        },
+        unit3: {
+          title: '單元 03｜銳角三等分摺紙（阿部恒法）',
+          sub: '6 步 3D 摺紙動畫・公理六挑戰・A4 學習單',
+          url: 'https://a0935192828-yushufen.github.io/angle-trisection-origami/',
+          file: 'unit03-angle-trisection-qr.png'
+        },
+        unit4: {
+          title: '單元 04｜圓錐曲線摺紙（拋物線・橢圓・雙曲線）',
+          sub: '中垂線包絡・光學反射光束・5 頁 A4 三合一底圖',
+          url: 'https://a0935192828-yushufen.github.io/conic-origami/',
+          file: 'unit04-conic-origami-qr.png'
+        }
+      };
+
       const btnTheme = document.getElementById('btnTheme');
       const btnCopyUrl = document.getElementById('btnCopyUrl');
+      const btnShowQr = document.getElementById('btnShowQr');
       const filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
       const cards = Array.from(document.querySelectorAll('.unit-card'));
+
+      const qrModal = document.getElementById('qrModal');
+      const qrDialog = document.getElementById('qrDialog');
+      const btnQrClose = document.getElementById('btnQrClose');
+      const qrCanvas = document.getElementById('qrCanvas');
+      const qrTitle = document.getElementById('qrTitle');
+      const qrSub = document.getElementById('qrSub');
+      const qrUrlText = document.getElementById('qrUrlText');
+      const btnQrZoom = document.getElementById('btnQrZoom');
+      const btnQrCopy = document.getElementById('btnQrCopy');
+      const btnQrDownload = document.getElementById('btnQrDownload');
+      const qrTabBtns = Array.from(document.querySelectorAll('.qr-tab'));
+      const cardQrBtns = Array.from(document.querySelectorAll('.cta-qr'));
+
+      let currentQrKey = 'home';
+      const matrixCache = {};
+
+      function getMatrix(key) {
+        if (!matrixCache[key]) {
+          matrixCache[key] = generateQRMatrix(QR_TARGETS[key].url);
+        }
+        return matrixCache[key];
+      }
+
+      function selectQrTarget(key) {
+        const item = QR_TARGETS[key] || QR_TARGETS.home;
+        currentQrKey = QR_TARGETS[key] ? key : 'home';
+        const matrix = getMatrix(currentQrKey);
+        renderQRToCanvas(qrCanvas, matrix, 10, 4);
+        qrTitle.textContent = item.title;
+        qrSub.textContent = item.sub;
+        qrUrlText.textContent = item.url;
+        qrTabBtns.forEach((b) => b.classList.toggle('active', b.dataset.qrTab === currentQrKey));
+        btnQrCopy.textContent = '📋 複製網址';
+        btnQrCopy.classList.remove('copied');
+      }
+
+      function openQrModal(key) {
+        selectQrTarget(key || 'home');
+        qrModal.classList.add('open');
+      }
+
+      function closeQrModal() {
+        qrModal.classList.remove('open');
+      }
+
+      function copyText(text, btn, defaultLabel, copiedLabel) {
+        const done = () => {
+          btn.textContent = copiedLabel;
+          btn.classList.add('copied');
+          setTimeout(() => {
+            btn.textContent = defaultLabel;
+            btn.classList.remove('copied');
+          }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(() => {});
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); done(); } catch (e) {}
+          document.body.removeChild(ta);
+        }
+      }
 
       btnTheme.addEventListener('click', () => {
         const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
@@ -477,17 +1058,74 @@
       });
 
       btnCopyUrl.addEventListener('click', () => {
-        const url = 'https://a0935192828-yushufen.github.io/';
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(url).then(() => {
-            btnCopyUrl.textContent = '✓ 已複製總目錄網址！';
-            btnCopyUrl.classList.add('copied');
-            setTimeout(() => {
-              btnCopyUrl.textContent = '📋 複製總目錄網址';
-              btnCopyUrl.classList.remove('copied');
-            }, 2000);
-          }).catch(() => {});
+        copyText(QR_TARGETS.home.url, btnCopyUrl, '📋 複製總目錄網址', '✓ 已複製總目錄網址！');
+      });
+
+      btnShowQr.addEventListener('click', () => openQrModal('home'));
+      btnQrClose.addEventListener('click', closeQrModal);
+      qrModal.addEventListener('click', (e) => {
+        if (e.target === qrModal) closeQrModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && qrModal.classList.contains('open')) closeQrModal();
+      });
+
+      qrTabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => selectQrTarget(btn.dataset.qrTab));
+      });
+      cardQrBtns.forEach((btn) => {
+        btn.addEventListener('click', () => openQrModal(btn.dataset.qrId));
+      });
+
+      btnQrZoom.addEventListener('click', () => {
+        const enlarged = qrDialog.classList.toggle('qr-large');
+        btnQrZoom.textContent = enlarged ? '🔎 恢復標準大小' : '🔍 放大投影';
+      });
+
+      btnQrCopy.addEventListener('click', () => {
+        const item = QR_TARGETS[currentQrKey];
+        copyText(item.url, btnQrCopy, '📋 複製網址', '✓ 已複製！');
+      });
+
+      btnQrDownload.addEventListener('click', () => {
+        const item = QR_TARGETS[currentQrKey];
+        const matrix = getMatrix(currentQrKey);
+        const modPx = 12;
+        const quiet = 4;
+        const qrPx = (matrix.length + quiet * 2) * modPx;
+        const padX = 48;
+        const padTop = 36;
+        const footerH = 92;
+        const out = document.createElement('canvas');
+        out.width = qrPx + padX * 2;
+        out.height = qrPx + padTop + footerH;
+        const ctx = out.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, out.width, out.height);
+
+        // Draw crisp QR modules
+        ctx.fillStyle = '#000000';
+        for (let r = 0; r < matrix.length; r++) {
+          for (let c = 0; c < matrix.length; c++) {
+            if (matrix[r][c]) {
+              ctx.fillRect(padX + (c + quiet) * modPx, padTop + (r + quiet) * modPx, modPx, modPx);
+            }
+          }
         }
+
+        // Caption below QR code for slides/handouts
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#0f172a';
+        ctx.font = 'bold 20px "Noto Sans TC", "Microsoft JhengHei", sans-serif';
+        ctx.fillText(item.title, out.width / 2, padTop + qrPx + 28);
+        ctx.fillStyle = '#475569';
+        ctx.font = '14px Consolas, Menlo, monospace';
+        ctx.fillText(item.url, out.width / 2, padTop + qrPx + 58);
+
+        const a = document.createElement('a');
+        a.href = out.toDataURL('image/png');
+        a.download = item.file;
+        a.click();
       });
 
       filterBtns.forEach((btn) => {
