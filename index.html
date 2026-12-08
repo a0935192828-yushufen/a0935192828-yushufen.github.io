@@ -162,6 +162,9 @@
     .vis-2 { background: linear-gradient(135deg, #0d9488 0%, #0284c7 60%, #1d4ed8 100%); }
     .vis-3 { background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 60%, #6d28d9 100%); }
     .vis-4 { background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 55%, #059669 100%); }
+    .vis-5 { background: linear-gradient(135deg, #ea580c 0%, #e11d48 58%, #be123c 100%); }
+    .vis-6 { background: linear-gradient(135deg, #0f766e 0%, #0d9488 52%, #0284c7 100%); }
+    .vis-7 { background: linear-gradient(135deg, #6d28d9 0%, #9333ea 52%, #d97706 100%); }
 
     .vis-meta { position: relative; z-index: 2; max-width: 62%; }
     .unit-num {
@@ -210,6 +213,9 @@
     .cta-2 { background: #0284c7; }
     .cta-3 { background: #6d28d9; }
     .cta-4 { background: #2563eb; }
+    .cta-5 { background: #ea580c; }
+    .cta-6 { background: #0d9488; }
+    .cta-7 { background: #7c3aed; }
 
     .cta-sub {
       display: inline-flex; align-items: center; justify-content: center; gap: 4px;
@@ -366,14 +372,15 @@
       <div class="hero-pill">✦ 數學探究與實作・課堂投影 × 互動模擬 × A4 學習單</div>
       <h1>摺紙裡的數學世界</h1>
       <p>
-        只靠一張色紙與雙手翻摺，從歐氏幾何、三角函數極值、芳賀定理、古希臘三等分角難題，一路探索到拋物線、橢圓與雙曲線！每個單元皆支援 <strong>3D 實體摺紙動畫</strong> 與 <strong>課堂探究學習單</strong>。
+        只靠一張色紙與雙手翻摺，從歐氏幾何、三角函數極值、芳賀定理、古希臘三等分角難題、圓錐曲線，一路延伸至 3D 柏拉圖正多面體！每個單元皆支援 <strong>3D 實體摺紙動畫</strong> 與 <strong>課堂探究學習單</strong>。
       </p>
 
       <div class="filter-bar" role="tablist" aria-label="數學主題篩選">
-        <button data-filter="all" class="filter-btn active">全部單元（4）</button>
+        <button data-filter="all" class="filter-btn active">全部單元（7）</button>
         <button data-filter="euclid" class="filter-btn">歐氏幾何・全等相似</button>
         <button data-filter="trig" class="filter-btn">三角函數・幾何極值</button>
         <button data-filter="curves" class="filter-btn">高次方程・圓錐曲線</button>
+        <button data-filter="solid" class="filter-btn">立體幾何・柏拉圖多面體</button>
       </div>
     </section>
 
@@ -534,6 +541,138 @@
           </div>
         </div>
       </article>
+
+      <!-- UNIT 5: Platonic Solids I (Tetrahedron x Cube) -->
+      <article class="unit-card" data-cats="euclid solid">
+        <div class="card-visual vis-5">
+          <div class="vis-meta">
+            <span class="unit-num">UNIT 05</span>
+            <h2>柏拉圖立體摺紙（一）<br/>正四面體 × 正六面體</h2>
+            <div class="vis-sub">經典混搭純平面・1:3 切割</div>
+          </div>
+          <svg class="vis-svg" viewBox="0 0 110 110" aria-hidden="true">
+            <!-- Cube wireframe -->
+            <rect x="20" y="34" width="52" height="52" fill="rgba(255,255,255,0.12)" stroke="#fff" stroke-width="1.9" />
+            <polyline points="20,34 40,16 92,16 92,68 72,86" fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round" />
+            <line x1="72" y1="34" x2="92" y2="16" stroke="#fff" stroke-width="1.9" />
+            <line x1="40" y1="16" x2="40" y2="68" stroke="rgba(255,255,255,0.45)" stroke-width="1.2" stroke-dasharray="3,2" />
+            <line x1="40" y1="68" x2="92" y2="68" stroke="rgba(255,255,255,0.45)" stroke-width="1.2" stroke-dasharray="3,2" />
+            <line x1="20" y1="86" x2="40" y2="68" stroke="rgba(255,255,255,0.45)" stroke-width="1.2" stroke-dasharray="3,2" />
+            <!-- Inscribed Tetrahedron -->
+            <polygon points="20,34 72,86 92,16" fill="rgba(253,224,71,0.34)" stroke="#fde047" stroke-width="2.2" stroke-linejoin="round" />
+            <line x1="40" y1="68" x2="20" y2="34" stroke="#fde047" stroke-width="1.3" stroke-dasharray="3,2" />
+            <line x1="40" y1="68" x2="72" y2="86" stroke="#fde047" stroke-width="1.3" stroke-dasharray="3,2" />
+            <line x1="40" y1="68" x2="92" y2="16" stroke="#fde047" stroke-width="1.3" stroke-dasharray="3,2" />
+            <text x="56" y="102" font-size="10.5" font-weight="bold" fill="#fff" text-anchor="middle">V − E + F = 2</text>
+          </svg>
+        </div>
+        <div class="card-body">
+          <div>
+            <p class="card-desc">
+              柏拉圖正多面體三單元首部曲！僅需 <strong>7 張 15 cm 色紙</strong>（免剪刀免膠水），先學會<strong>單張 6 步正四面體</strong>與<strong>6 張經典薗部正六面體</strong>，再以 3D 實驗破解「唯有五種」、尤拉公式與正四面體內接立方體（體積比 1:3）！
+            </p>
+            <div class="tags">
+              <span class="tag">單張自鎖正四面體</span>
+              <span class="tag">6 張經典薗部模組</span>
+              <span class="tag">唯有五種多面角</span>
+              <span class="tag">尤拉公式</span>
+              <span class="tag">1:3 爆炸切割</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a class="cta-main cta-5" href="https://a0935192828-yushufen.github.io/platonic-solids-1-origami/">進入單元 05 ➜</a>
+            <a class="cta-sub" href="https://a0935192828-yushufen.github.io/platonic-solids-1-origami/simulator.html">🧊 模擬器</a>
+            <a class="cta-sub" href="https://a0935192828-yushufen.github.io/platonic-solids-1-origami/worksheet.html">🖨️ 學習單</a>
+            <button type="button" class="cta-sub cta-qr" data-qr-id="unit5" title="顯示單元 05 QR Code">📱 QR</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- UNIT 6: Platonic Solids II (Regular Octahedron & Dual Magic) -->
+      <article class="unit-card" data-cats="euclid trig solid">
+        <div class="card-visual vis-6">
+          <div class="vis-meta">
+            <span class="unit-num">UNIT 06</span>
+            <h2>柏拉圖立體摺紙（二）<br/>正八面體與對偶魔法</h2>
+            <div class="vis-sub">二面角互補 × 空間密鋪</div>
+          </div>
+          <svg class="vis-svg" viewBox="0 0 110 110" aria-hidden="true">
+            <!-- Octahedron inscribed in dual cube hint -->
+            <polygon points="55,12 92,54 55,94 18,54" fill="rgba(255,255,255,0.2)" stroke="#fff" stroke-width="2.1" stroke-linejoin="round" />
+            <polyline points="18,54 45,62 92,54" fill="none" stroke="#fde047" stroke-width="2.0" stroke-linejoin="round" />
+            <line x1="55" y1="12" x2="45" y2="62" stroke="#fde047" stroke-width="1.9" />
+            <line x1="55" y1="94" x2="45" y2="62" stroke="#fde047" stroke-width="1.9" />
+            <polyline points="18,54 65,46 92,54" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.2" stroke-dasharray="3,2" />
+            <line x1="55" y1="12" x2="65" y2="46" stroke="rgba(255,255,255,0.45)" stroke-width="1.2" stroke-dasharray="3,2" />
+            <line x1="55" y1="94" x2="65" y2="46" stroke="rgba(255,255,255,0.45)" stroke-width="1.2" stroke-dasharray="3,2" />
+            <text x="55" y="106" font-size="10" font-weight="bold" fill="#fff" text-anchor="middle">θ₄ + θ₈ = 180°</text>
+          </svg>
+        </div>
+        <div class="card-body">
+          <div>
+            <p class="card-desc">
+              柏拉圖立體系列二部曲！<strong>4 張 15 cm 色紙</strong>以「風琴雙口袋長條」無膠鎖出與正四面體<strong>同邊長（4.33 cm）</strong>的純平面正八面體！內建<strong>正六↔正八連續變形</strong>、<strong>二面角 180° 互補剖面</strong>與<strong>八面體桁架空間密鋪（V₈ = 4V₄）</strong>。
+            </p>
+            <div class="tags">
+              <span class="tag">4 張風琴長條自鎖</span>
+              <span class="tag">正六↔正八對偶變形</span>
+              <span class="tag">二面角 180° 互補</span>
+              <span class="tag">Octet Truss 空間密鋪</span>
+              <span class="tag">15 cm 實體底圖</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a class="cta-main cta-6" href="https://a0935192828-yushufen.github.io/platonic-solids-2-origami/">進入單元 06 ➜</a>
+            <a class="cta-sub" href="https://a0935192828-yushufen.github.io/platonic-solids-2-origami/simulator.html">💎 模擬器</a>
+            <a class="cta-sub" href="https://a0935192828-yushufen.github.io/platonic-solids-2-origami/worksheet.html">🖨️ 學習單</a>
+            <button type="button" class="cta-sub cta-qr" data-qr-id="unit6" title="顯示單元 06 QR Code">📱 QR</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- UNIT 7: Platonic Solids III (Dodecahedron x Icosahedron & C60) -->
+      <article class="unit-card" data-cats="euclid solid">
+        <div class="card-visual vis-7">
+          <div class="vis-meta">
+            <span class="unit-num">UNIT 07</span>
+            <h2>柏拉圖立體摺紙（三）<br/>正十二 × 正二十面體</h2>
+            <div class="vis-sub">黃金矩形 × 截角足球 C₆₀</div>
+          </div>
+          <svg class="vis-svg" viewBox="0 0 110 110" aria-hidden="true">
+            <circle cx="55" cy="52" r="39" fill="rgba(255,255,255,0.14)" stroke="#fff" stroke-width="2" />
+            <!-- Central pentagon (C60 / dodecahedron motif) -->
+            <polygon points="55,33 73,46 66,67 44,67 37,46" fill="rgba(15,23,42,0.55)" stroke="#fde047" stroke-width="2" stroke-linejoin="round" />
+            <g stroke="#fff" stroke-width="1.5">
+              <line x1="55" y1="33" x2="55" y2="14" />
+              <line x1="73" y1="46" x2="91" y2="39" />
+              <line x1="66" y1="67" x2="78" y2="83" />
+              <line x1="44" y1="67" x2="32" y2="83" />
+              <line x1="37" y1="46" x2="19" y2="39" />
+            </g>
+            <text x="55" y="104" font-size="10.2" font-weight="bold" fill="#fde047" text-anchor="middle">φ ≈ 1.618 · C₆₀</text>
+          </svg>
+        </div>
+        <div class="card-body">
+          <div>
+            <p class="card-desc">
+              柏拉圖正多面體三部曲壓軸終章！雙人協作對偶挑戰：<strong>12 面正五邊形雙碗</strong>與<strong>10 張風琴正二十面體</strong>。內建<strong>三張互相垂直黃金矩形</strong>、<strong>正十二內接立方體</strong>與一鍵<strong>截角變身世界盃足球 C₆₀</strong>！
+            </p>
+            <div class="tags">
+              <span class="tag">黃金比例 φ</span>
+              <span class="tag">三張黃金矩形</span>
+              <span class="tag">正十二↔正二十對偶</span>
+              <span class="tag">截角足球 C₆₀</span>
+              <span class="tag">六面碗實體底圖</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a class="cta-main cta-7" href="https://a0935192828-yushufen.github.io/platonic-solids-3-origami/">進入單元 07 ➜</a>
+            <a class="cta-sub" href="https://a0935192828-yushufen.github.io/platonic-solids-3-origami/simulator.html">⚽ 模擬器</a>
+            <a class="cta-sub" href="https://a0935192828-yushufen.github.io/platonic-solids-3-origami/worksheet.html">🖨️ 學習單</a>
+            <button type="button" class="cta-sub cta-qr" data-qr-id="unit7" title="顯示單元 07 QR Code">📱 QR</button>
+          </div>
+        </div>
+      </article>
     </section>
 
     <!-- Classroom Usage Highlights -->
@@ -580,6 +719,9 @@
         <button type="button" class="qr-tab" data-qr-tab="unit2">02 等分</button>
         <button type="button" class="qr-tab" data-qr-tab="unit3">03 銳角三等分</button>
         <button type="button" class="qr-tab" data-qr-tab="unit4">04 圓錐曲線</button>
+        <button type="button" class="qr-tab" data-qr-tab="unit5">05 柏拉圖①</button>
+        <button type="button" class="qr-tab" data-qr-tab="unit6">06 柏拉圖②</button>
+        <button type="button" class="qr-tab" data-qr-tab="unit7">07 柏拉圖③</button>
       </div>
 
       <div class="qr-stage">
@@ -948,7 +1090,7 @@
       const QR_TARGETS = {
         home: {
           title: '摺紙裡的數學世界｜教學總目錄',
-          sub: '掃描後即可一次瀏覽全部 4 個摺紙數學單元',
+          sub: '掃描後即可一次瀏覽全部 7 個摺紙數學單元',
           url: 'https://a0935192828-yushufen.github.io/',
           file: 'origami-math-home-qr.png'
         },
@@ -975,6 +1117,24 @@
           sub: '中垂線包絡・光學反射光束・5 頁 A4 三合一底圖',
           url: 'https://a0935192828-yushufen.github.io/conic-origami/',
           file: 'unit04-conic-origami-qr.png'
+        },
+        unit5: {
+          title: '單元 05｜柏拉圖立體（一）：正四面體 × 正六面體',
+          sub: '單張正四面體・6 張薗部立方體・唯有五種與 1:3 切割',
+          url: 'https://a0935192828-yushufen.github.io/platonic-solids-1-origami/',
+          file: 'unit05-platonic-solids-1-qr.png'
+        },
+        unit6: {
+          title: '單元 06｜柏拉圖立體（二）：正八面體與對偶魔法',
+          sub: '4 張風琴自鎖正八面體・對偶變形・二面角互補與空間密鋪',
+          url: 'https://a0935192828-yushufen.github.io/platonic-solids-2-origami/',
+          file: 'unit06-platonic-solids-2-qr.png'
+        },
+        unit7: {
+          title: '單元 07｜柏拉圖立體（三）：正十二 × 正二十面體',
+          sub: '黃金比例 φ・三張黃金矩形・截角變身世界盃足球 C₆₀',
+          url: 'https://a0935192828-yushufen.github.io/platonic-solids-3-origami/',
+          file: 'unit07-platonic-solids-3-qr.png'
         }
       };
 
